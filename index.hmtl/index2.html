@@ -1,0 +1,1074 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>这一年，我们 | 互动童话手账</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=ZCOOL+KuaiLe&family=Inter:wght@300;400;500&display=swap">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/font-awesome@4.7.0/css/font-awesome.min.css">
+    <style type="text/tailwindcss">
+        @layer utilities {
+            .bg-paper {
+                background-image: url("https://picsum.photos/id/106/1920/1080");
+                background-size: cover;
+                background-blend-mode: overlay;
+                background-color: rgba(249,247,245,0.95);
+            }
+            @keyframes pageTurn {
+                from {
+                    opacity: 0;
+                    transform: translateX(20px) rotate(0.5deg) translateY(5px);
+                    box-shadow: -5px 0 15px rgba(0,0,0,0.05);
+                }
+                to {
+                    opacity: 1;
+                    transform: translateX(0) rotate(0) translateY(0);
+                    box-shadow: 0 0 20px rgba(0,0,0,0.03);
+                }
+            }
+            .page-animate {
+                animation: pageTurn 1.2s ease forwards;
+            }
+            @keyframes textFadeIn {
+                from { opacity: 0; transform: translateY(5px); }
+                to { opacity: 1; transform: translateY(0); }
+            }
+            .text-fade {
+                animation: textFadeIn 1s ease forwards;
+            }
+            @keyframes giftFade {
+                from { opacity: 0; transform: translateY(10px); }
+                to { opacity: 1; transform: translateY(0); }
+            }
+            .gift-animate {
+                animation: giftFade 1s ease forwards;
+            }
+            @keyframes spinSlow {
+                0% { transform: rotate(0deg); }
+                100% { transform: rotate(360deg); }
+            }
+            .spin-slow {
+                animation: spinSlow 20s linear infinite;
+            }
+            .border-cloud {
+                border-radius: 1rem 1.5rem 1rem 1.2rem;
+                border: 1px solid rgba(179,229,252,0.4);
+            }
+            @keyframes textFloat {
+                0% { transform: translateY(0); }
+                50% { transform: translateY(-5px); }
+                100% { transform: translateY(0); }
+            }
+            .text-float {
+                animation: textFloat 3s ease-in-out infinite;
+            }
+            @keyframes imgFadeIn {
+                from { opacity: 0; transform: scale(0.95); }
+                to { opacity: 0.8; transform: scale(1); }
+            }
+            .img-animate {
+                animation: imgFadeIn 1.5s ease forwards;
+            }
+            @keyframes bounceSlow {
+                0% { transform: translateY(0); }
+                50% { transform: translateY(-3px); }
+                100% { transform: translateY(0); }
+            }
+            .bounce-slow {
+                animation: bounceSlow 2.5s ease-in-out infinite;
+            }
+            @keyframes bubbleFade {
+                from { opacity: 0; transform: translateX(5px); }
+                to { opacity: 1; transform: translateX(0); }
+            }
+            .bubble-animate-1 {
+                animation: bubbleFade 1s ease forwards 0.2s;
+            }
+            .bubble-animate-2 {
+                animation: bubbleFade 1s ease forwards 0.5s;
+            }
+            .bubble-animate-3 {
+                animation: bubbleFade 1s ease forwards 0.8s;
+            }
+            @keyframes giftPulse {
+                0% { transform: scale(1); }
+                50% { transform: scale(1.02); }
+                100% { transform: scale(1); }
+            }
+            .gift-pulse {
+                animation: giftPulse 3s ease-in-out infinite;
+            }
+            @keyframes shadowFloat {
+                0% { box-shadow: 0 0 20px rgba(0,0,0,0.03); }
+                50% { box-shadow: 0 5px 25px rgba(179,229,252,0.2); }
+                100% { box-shadow: 0 0 20px rgba(0,0,0,0.03); }
+            }
+            .shadow-float {
+                animation: shadowFloat 4s ease-in-out infinite;
+            }
+
+            /* ========== 互动相关样式：强化点击反馈，过渡更流畅 ========== */
+            .interactive {
+                transition: all 0.3s ease; /* 所有互动元素添加过渡，避免生硬 */
+                cursor: pointer; /* 明确标注可点击元素，视觉提示 */
+            }
+            .interactive:active {
+                transform: scale(0.98); /* 点击按压效果，强化触发反馈 */
+            }
+            .hide-gift {
+                opacity: 0;
+                transform: translateY(20px) scale(0.9); /* 礼物初始隐藏状态 */
+            }
+
+            /* ========== 星星飘落特效：清晰可见（无米白色），强化点击触发视觉反馈 ========== */
+            .star-fall {
+                position: absolute;
+                pointer-events: none; /* 不遮挡其他互动元素 */
+                color: #FFD700; /* 清晰金黄色，替代米白色 */
+                opacity: 0.9; /* 高透明度，增强辨识度 */
+                z-index: 10; /* 漂浮上层，不遮挡内容 */
+                animation: starFall linear infinite;
+            }
+            @keyframes starFall {
+                0% {
+                    top: -10px;
+                    transform: translateX(0) rotate(0deg);
+                    opacity: 0.9;
+                }
+                100% {
+                    top: 100%;
+                    transform: translateX(20px) rotate(360deg); /* 自然飘落轨迹 */
+                    opacity: 0;
+                }
+            }
+
+            /* ========== 修复聊天气泡：移除米白色，提高对比度，清晰可见 ========== */
+            .bubble-bg {
+                background-color: rgba(179,229,252,0.3); /* 浅蓝背景，替代米白色 */
+                color: #0B6E99; /* 深蓝文字，增强对比 */
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                padding: 0 1rem;
+            }
+            .bubble-highlight {
+                background-color: rgba(179,229,252,0.6) !important; /* 高亮背景，更醒目 */
+            }
+
+            /* ========== 新增：照片放大预览遮罩样式 ========== */
+            .img-mask {
+                position: fixed;
+                top: 0;
+                left: 0;
+                width: 100vw;
+                height: 100vh;
+                background-color: rgba(0,0,0,0.8);
+                display: none;
+                align-items: center;
+                justify-content: center;
+                z-index: 100;
+                padding: 2rem;
+            }
+            .img-mask img {
+                max-width: 90%;
+                max-height: 80%;
+                border-radius: 1rem;
+                animation: imgZoomIn 0.5s ease forwards;
+            }
+            @keyframes imgZoomIn {
+                from { opacity: 0; transform: scale(0.8); }
+                to { opacity: 1; transform: scale(1); }
+            }
+            .close-btn {
+                position: absolute;
+                top: 2rem;
+                right: 2rem;
+                color: white;
+                font-size: 2rem;
+                cursor: pointer;
+                transition: all 0.3s ease;
+            }
+            .close-btn:hover {
+                transform: scale(1.2);
+            }
+
+            /* ========== 音频控制按钮样式：贴合手账风格 ========== */
+            .audio-control {
+                position: fixed;
+                top: 2rem;
+                right: 2rem;
+                z-index: 99;
+                width: 40px;
+                height: 40px;
+                border-radius: 50%;
+                background-color: rgba(249,247,245,0.9);
+                border: 1px solid rgba(179,229,252,0.6);
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+            }
+            .sound-control {
+                position: fixed;
+                top: 8rem;
+                right: 2rem;
+                z-index: 99;
+                width: 40px;
+                height: 40px;
+                border-radius: 50%;
+                background-color: rgba(249,247,245,0.9);
+                border: 1px solid rgba(179,229,252,0.6);
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+            }
+        }
+    </style>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        cream: {100: '#F9F7F5', 200: '#F5EFE6', 300: '#EFE6DD'},
+                        warmgray: {100: '#E4E0DB', 200: '#D3CEC9'},
+                        crab: {light: '#E6F7FF', soft: '#B3E5FC', DEFAULT: '#1890FF', dark: '#0B6E99'},
+                        fairy: {
+                            yellow: '#FFF9E3',
+                            pink: '#FCE4EC',
+                            pink-dark: '#F8BBD0'
+                        }
+                    },
+                    fontFamily: {
+                        handwrite: ['"ZCOOL KuaiLe"', 'cursive'],
+                        sans: ['Inter', '"Microsoft YaHei"', 'sans-serif']
+                    },
+                    lineHeight: {
+                        'loose': 1.8,
+                        'extra-loose': 2.2
+                    }
+                }
+            }
+        }
+    </script>
+</head>
+<body class="min-h-screen bg-cream-100 bg-paper overflow-x-hidden font-sans text-gray-700">
+    <!-- 新增：背景音乐控制按钮 -->
+    <div class="audio-control interactive bounce-slow" id="bgmControl" title="播放/暂停背景音乐">
+        <i class="fa fa-music text-crab" id="bgmIcon"></i>
+    </div>
+    <!-- 新增：互动音效开关按钮 -->
+    <div class="sound-control interactive bounce-slow" id="soundControl" title="开启/关闭互动音效">
+        <i class="fa fa-volume-up text-crab" id="soundIcon"></i>
+    </div>
+
+    <!-- 隐藏音频标签：背景音乐 + 各类互动音效 -->
+    <audio id="bgmAudio" loop preload="auto">
+        <!-- 温柔钢琴纯音乐（在线CDN，无需本地下载） -->
+        <source src="bgm.mp3" type="audio/mpeg">
+    </audio>
+    <audio id="unlockSound" preload="auto">
+        <!-- 解锁礼物音效（叮咚声） -->
+        <source src="unlock1.mp3" type="audio/mpeg">
+    </audio>
+    <audio id="starSound" preload="auto">
+        <!-- 星星飘落音效（沙沙声） -->
+        <source src="unlock2.mp3" type="audio/mpeg">
+    </audio>
+    <audio id="heartSound" preload="auto">
+        <!-- 双击爱心音效（软萌啾声） -->
+        <source src="unlock3.mp3" type="audio/mpeg">
+    </audio>
+    <audio id="pageTurnSound" preload="auto">
+        <!-- 翻页音效（纸张翻动声） -->
+        <source src="unlock4.mp3" type="audio/mpeg">
+    </audio>
+    <audio id="bubbleSound" preload="auto">
+        <!-- 气泡点击音效（轻脆声） -->
+        <source src="unlock5.mp3" type="audio/mpeg">
+    </audio>
+    <audio id="copySound" preload="auto">
+        <!-- 复制文字音效（轻柔提示声） -->
+        <source src="unlock6.mp3" type="audio/mpeg">
+    </audio>
+
+    <div class="relative w-full max-w-md mx-auto py-8 px-4 overflow-hidden" id="container">
+        <!-- 新增：照片放大预览遮罩 -->
+        <div class="img-mask" id="imgMask">
+            <div class="close-btn" id="closeMask"><i class="fa fa-times"></i></div>
+            <img src="" alt="放大预览" id="previewImg">
+        </div>
+
+        <!-- 0. 封面页（强化点击反馈+新增双击标题出爱心特效） -->
+        <div class="page active page-animate bg-cream-100 border-cloud rounded-lg p-10 shadow-sm mb-4 min-h-[600px] flex flex-col justify-center items-center relative shadow-float" id="page0">
+            <!-- 小王子星星：强化点击反馈 -->
+            <div class="absolute top-6 right-6 text-crab text-xl spin-slow bounce-slow interactive" id="star1" title="点击变色放大">
+                <i class="fa fa-star"></i>
+            </div>
+            <!-- 小王子玫瑰：强化点击反馈 -->
+            <div class="absolute top-6 left-6 text-fairy-pink text-xl bounce-slow interactive" id="rose1" title="点击变色放大">
+                <i class="fa fa-heart"></i>
+            </div>
+            <!-- 标题：强化点击+新增双击出爱心 -->
+            <h1 class="font-handwrite text-[clamp(2.5rem,8vw,4rem)] text-gray-700 line-height-extra-loose text-center text-fade text-float interactive" id="title0" title="点击加快悬浮/双击出爱心">
+                这一年，我们
+            </h1>
+            <p class="mt-4 text-crab/80 text-sm flex items-center gap-1 text-fade">
+                <i class="fa fa-star text-fairy-yellow bounce-slow interactive" id="star2" title="点击变色放大"></i> 螃蝎星云 · 童话手账 <i class="fa fa-star text-fairy-yellow bounce-slow interactive" id="star3" title="点击变色放大"></i>
+            </p>
+            <p class="mt-20 text-warmgray-200 text-sm tracking-wider text-fade">
+                2025 · 12 · 31
+            </p>
+            <!-- 翻页按钮：强化点击反馈 -->
+            <p class="mt-10 font-handwrite text-base text-crab cursor-pointer flex items-center gap-2 text-fade interactive" id="toPage1" title="点击进入下一页">
+                开启童话之旅 <i class="fa fa-arrow-right"></i>
+            </p>
+        </div>
+
+        <!-- 1. 相遇页（强化点击反馈+照片双击放大） -->
+        <div class="page hidden page-animate bg-cream-100 border-cloud rounded-lg p-10 shadow-sm mb-4 min-h-[600px] flex flex-col relative shadow-float" id="page1" style="animation-delay: 0.2s;">
+            <!-- 赵氏孤儿音乐图标：强化点击反馈 -->
+            <div class="absolute top-6 right-6 text-crab text-xl bounce-slow interactive" id="music1" title="点击变色放大">
+                <i class="fa fa-music"></i>
+            </div>
+            <!-- 小王子玫瑰：强化点击反馈 -->
+            <div class="absolute top-6 left-6 text-fairy-pink text-lg bounce-slow interactive" id="rose2" title="点击变色放大">
+                <i class="fa fa-heart-o"></i>
+            </div>
+            <!-- 返回按钮：强化点击反馈 -->
+            <p class="absolute top-6 left-10 font-handwrite text-sm text-crab cursor-pointer flex items-center gap-1 interactive" id="backToPage0" title="点击返回上一页">
+                <i class="fa fa-arrow-left"></i> 返回
+            </p>
+            <h2 class="font-handwrite text-[clamp(1.8rem,5vw,3rem)] text-gray-700 mb-8 text-fade text-float interactive" id="title1" title="点击加快悬浮">
+                第 1 页｜相遇
+            </h2>
+            <p class="text-lg line-height-loose mb-6 text-fade">
+                我们认识在 一个很普通的日子
+            </p>
+            <p class="text-crab line-height-loose mb-8 text-fade">
+                没有任何目的性的开始<br>
+                像《赵氏孤儿》里的暗线，早埋下宿命的伏笔<br>
+                后来才懂，我们本就是对方的“独一无二”
+            </p>
+            <!-- 照片容器：双击放大预览（新增互动） -->
+            <div class="mt-auto w-full h-48 bg-fairy-yellow/30 rounded-md overflow-hidden border border-crab-soft/30 interactive" id="imgContainer2" title="双击放大预览">
+                <img src="./pic3.jpg" alt="我们的第一束干花" class="w-full h-full object-cover img-animate" data-src="./pic3.jpg">
+            </div>
+            <!-- 翻页按钮：强化点击反馈 -->
+            <p class="mt-6 font-handwrite text-base text-crab cursor-pointer flex items-center gap-2 text-fade interactive" id="toPage2" title="点击进入下一页">
+                下一页 → <i class="fa fa-arrow-right"></i>
+            </p>
+        </div>
+
+        <!-- 2. 日常页（替换对话+修复气泡+强化点击） -->
+        <div class="page hidden page-animate bg-cream-100 border-cloud rounded-lg p-10 shadow-sm mb-4 min-h-[600px] flex flex-col relative shadow-float" id="page2" style="animation-delay: 0.4s;">
+            <!-- ENFP太阳图标：强化点击反馈 -->
+            <div class="absolute top-6 right-6 text-crab text-xl bounce-slow interactive" id="sun1" title="点击变亮放大">
+                <i class="fa fa-sun-o"></i>
+            </div>
+            <!-- 音乐图标：强化点击反馈 -->
+            <div class="absolute top-6 left-6 text-fairy-pink text-lg bounce-slow interactive" id="music2" title="点击变色放大">
+                <i class="fa fa-music"></i>
+            </div>
+            <!-- 返回按钮：强化点击反馈 -->
+            <p class="absolute top-6 left-10 font-handwrite text-sm text-crab cursor-pointer flex items-center gap-1 interactive" id="backToPage1" title="点击返回上一页">
+                <i class="fa fa-arrow-left"></i> 返回
+            </p>
+            <h2 class="font-handwrite text-[clamp(1.8rem,5vw,3rem)] text-gray-700 mb-8 text-fade text-float interactive" id="title2" title="点击加快悬浮">
+                第 2 页｜日常
+            </h2>
+            <p class="text-lg line-height-loose mb-8 text-fade">
+                这一年， 我们聊过很多次天
+            </p>
+            <!-- 替换对话：贴合“听她讲《粉丝来信》”的实际情况 -->
+            <div class="flex flex-col gap-4 mb-8">
+                <div class="w-3/4 h-12 rounded-lg border-l-4 border-crab-dark bubble-bg bubble-animate-1 interactive" id="bubble1" title="点击高亮">
+                    今天兼职超忙的～
+                </div>
+                <div class="w-2/3 h-10 rounded-lg border-r-4 border-crab-dark bubble-bg self-end bubble-animate-2 interactive" id="bubble2" title="点击高亮">
+                    没关系，我等你呀
+                </div>
+                <div class="w-4/5 h-14 rounded-lg border-l-4 border-crab-dark bubble-bg bubble-animate-3 interactive" id="bubble3" title="点击高亮">
+                    今晚我给你讲讲《粉丝来信》吧！
+                </div>
+            </div>
+            <!-- 替换下方描述文字：对应对话修改 -->
+            <p class="text-crab line-height-loose mb-4 text-fade">
+                有些很短（你要忙兼职啦）<br>
+                有些很晚（一起网上聊天的夜晚）<br>
+                听你讲《赵氏孤儿》，还有你安利的《粉丝来信》，眼里有光<br>
+                我的ENFP快乐小狗，总能把平淡日子变鲜活
+            </p>
+            <!-- 照片容器：双击放大预览（新增互动） -->
+            <div class="mt-auto w-full h-48 bg-fairy-yellow/30 rounded-md overflow-hidden border border-crab-soft/30 interactive" id="imgContainer3" title="双击放大预览">
+                <img src="./pic4.jpg" alt="一起喝的卡旺卡" class="w-full h-full object-cover img-animate" data-src="./pic4.jpg">
+            </div>
+            <!-- 翻页按钮：强化点击反馈 -->
+            <p class="mt-6 font-handwrite text-base text-crab cursor-pointer flex items-center gap-2 text-fade interactive" id="toPage3" title="点击进入下一页">
+                下一页 → <i class="fa fa-arrow-right"></i>
+            </p>
+        </div>
+
+        <!-- 3. 靠近页（强化点击+照片双击放大+狐狸图标新增悬停效果） -->
+        <div class="page hidden page-animate bg-cream-100 border-cloud rounded-lg p-10 shadow-sm mb-4 min-h-[600px] flex flex-col relative shadow-float" id="page3" style="animation-delay: 0.6s;">
+            <!-- 小王子狐狸图标：强化点击+悬停效果 -->
+            <div class="absolute top-6 right-6 text-crab text-xl bounce-slow interactive" id="fox1" title="点击变色放大/悬停发光">
+                <i class="fa fa-paw"></i>
+            </div>
+            <!-- 小王子玫瑰：强化点击反馈 -->
+            <div class="absolute top-6 left-6 text-fairy-pink text-lg bounce-slow interactive" id="rose3" title="点击变色放大">
+                <i class="fa fa-heart-o"></i>
+            </div>
+            <!-- 返回按钮：强化点击反馈 -->
+            <p class="absolute top-6 left-10 font-handwrite text-sm text-crab cursor-pointer flex items-center gap-1 interactive" id="backToPage2" title="点击返回上一页">
+                <i class="fa fa-arrow-left"></i> 返回
+            </p>
+            <h2 class="font-handwrite text-[clamp(1.8rem,5vw,3rem)] text-gray-700 mb-8 text-fade text-float interactive" id="title3" title="点击加快悬浮">
+                第 3 页｜靠近
+            </h2>
+            <p class="text-lg line-height-loose mb-8 text-fade">
+                慢慢地， 你变成了 我生活里的一部分
+            </p>
+            <p class="text-crab line-height-loose mb-4 text-fade">
+                你说，放松是和熟悉的人<br>
+                就算不说话也觉得安稳<br>
+                原来，我们早已“驯养”了彼此<br>
+                这份默契，是独属于我们的童话
+            </p>
+            <!-- 照片容器：双击放大预览（新增互动） -->
+            <div class="mt-4 w-full h-48 bg-fairy-yellow/30 rounded-md overflow-hidden border border-crab-soft/30 interactive" id="imgContainer1" title="双击放大预览/单击轻微放大">
+                <img src="./pic2.jpg" alt="并肩走的鞋子" class="w-full h-full object-cover img-animate" data-src="./pic2.jpg">
+            </div>
+            <!-- 翻页按钮：强化点击反馈 -->
+            <p class="mt-6 font-handwrite text-base text-crab cursor-pointer flex items-center gap-2 text-fade interactive" id="toPage4" title="点击进入下一页">
+                下一页 → <i class="fa fa-arrow-right"></i>
+            </p>
+        </div>
+
+        <!-- 4. 此刻页（强化点击+新增祝福文字点击震动反馈） -->
+        <div class="page hidden page-animate bg-cream-100 border-cloud rounded-lg p-10 shadow-sm mb-4 min-h-[600px] flex flex-col justify-center items-center relative shadow-float" id="page4" style="animation-delay: 0.8s;">
+            <!-- 爱心图标：强化点击反馈 -->
+            <div class="absolute top-6 right-6 text-crab text-xl bounce-slow interactive" id="heart1" title="点击变色放大">
+                <i class="fa fa-heart"></i>
+            </div>
+            <!-- 星星图标：强化点击反馈 -->
+            <div class="absolute top-6 left-6 text-fairy-pink text-lg bounce-slow interactive" id="star4" title="点击变色放大">
+                <i class="fa fa-star"></i>
+            </div>
+            <!-- 返回按钮：强化点击反馈 -->
+            <p class="absolute top-6 left-10 font-handwrite text-sm text-crab cursor-pointer flex items-center gap-1 interactive" id="backToPage3" title="点击返回上一页">
+                <i class="fa fa-arrow-left"></i> 返回
+            </p>
+            <h2 class="font-handwrite text-[clamp(1.8rem,5vw,3rem)] text-gray-700 mb-12 text-center text-fade text-float interactive" id="title4" title="点击加快悬浮">
+                第 4 页｜此刻
+            </h2>
+            <p class="text-lg line-height-loose mb-8 text-center text-fade">
+                现在， 是这一年的最后一分钟
+            </p>
+            <!-- 核心祝福：强化点击+新增震动反馈 -->
+            <div class="text-crab text-lg line-height-extra-loose text-center mb-10 text-fade text-float interactive" id="blessing" title="点击变色+轻微震动+复制文字">
+                愿我们<br>
+                我（INFP）把细碎的温柔攒成浪漫<br>
+                你（ENFP）把热烈的喜欢写成故事<br>
+                像小王子和他的玫瑰，像童话里的主角<br>
+                慢慢走， 不慌， 我们有很长的时间
+            </div>
+            <!-- 翻页按钮：强化点击反馈 -->
+            <p class="font-handwrite text-base text-crab cursor-pointer flex items-center gap-2 text-fade interactive" id="toPage5" title="点击解锁礼物页">
+                解锁神秘礼物 → <i class="fa fa-arrow-right"></i>
+            </p>
+        </div>
+
+        <!-- 5. 神秘礼物页（强化点击+新增鲜花点击脉冲效果） -->
+        <div class="page hidden page-animate bg-cream-100 border-cloud rounded-lg p-10 shadow-sm mb-4 min-h-[600px] flex flex-col justify-center items-center relative shadow-float" id="page5" style="animation-delay: 1s;">
+            <!-- 小王子礼物：强化点击+悬停放大 -->
+            <div class="absolute top-6 right-6 text-crab text-xl spin-slow bounce-slow interactive" id="gift1" title="点击变色放大/悬停发光">
+                <i class="fa fa-gift"></i>
+            </div>
+            <!-- 小王子星星：强化点击反馈 -->
+            <div class="absolute top-6 left-6 text-fairy-yellow text-xl bounce-slow interactive" id="star5" title="点击变色放大">
+                <i class="fa fa-star"></i>
+            </div>
+            <!-- 返回按钮：强化点击反馈 -->
+            <p class="absolute top-6 left-10 font-handwrite text-sm text-crab cursor-pointer flex items-center gap-1 interactive" id="backToPage4" title="点击返回上一页">
+                <i class="fa fa-arrow-left"></i> 返回
+            </p>
+            <h2 class="font-handwrite text-[clamp(1.8rem,5vw,3rem)] text-gray-700 mb-8 text-center text-fade text-float interactive" id="title5" title="点击加快悬浮">
+                专属神秘礼物
+            </h2>
+            <!-- 鲜花容器：新增点击脉冲效果 -->
+            <div class="w-full h-64 bg-fairy-yellow/40 rounded-md overflow-hidden border-2 border-crab-soft/50 mb-6 hide-gift interactive" id="giftContainer" title="点击查看脉冲效果">
+                <img src="./pic5.jpg" alt="给你的神秘鲜花礼物" class="w-full h-full object-cover img-animate" data-src="./pic5.jpg">
+            </div>
+            <!-- 解锁按钮：强化点击反馈+明确提示 -->
+            <p class="font-handwrite text-lg text-crab cursor-pointer flex items-center gap-2 mb-4 text-fade interactive" id="unlockGiftBtn" title="点击解锁鲜花（仅一次有效）">
+                点击我解锁礼物 🎁
+            </p>
+            <p class="text-crab text-sm text-center text-fade" id="giftTip">
+                这份惊喜，只给你一个人哦～
+            </p>
+            <!-- 翻页按钮：强化点击反馈 -->
+            <p class="mt-10 font-handwrite text-base text-crab cursor-pointer flex items-center gap-2 text-fade interactive hidden" id="toPage6" title="点击进入最后一页">
+                最后一页 → <i class="fa fa-arrow-right"></i>
+            </p>
+        </div>
+
+        <!-- 6. 未来页（强化星星飘落触发+新增昵称点击闪烁+文字震动） -->
+        <div class="page hidden page-animate bg-cream-100 border-cloud rounded-lg p-10 shadow-sm mb-4 min-h-[600px] flex flex-col justify-center items-center relative shadow-float" id="page6" style="animation-delay: 1.2s;">
+            <!-- 爱心图标：强化点击反馈 -->
+            <div class="absolute top-6 right-6 text-crab text-xl bounce-slow interactive" id="heart2" title="点击变色放大">
+                <i class="fa fa-heart"></i>
+            </div>
+            <!-- 星星图标：强化点击反馈 -->
+            <div class="absolute top-6 left-6 text-fairy-pink text-xl spin-slow bounce-slow interactive" id="star6" title="点击变色放大">
+                <i class="fa fa-star"></i>
+            </div>
+            <!-- 返回按钮：强化点击反馈 -->
+            <p class="absolute top-6 left-10 font-handwrite text-sm text-crab cursor-pointer flex items-center gap-1 interactive" id="backToPage5" title="点击返回上一页">
+                <i class="fa fa-arrow-left"></i> 返回
+            </p>
+            <h2 class="font-handwrite text-[clamp(1.8rem,5vw,3rem)] text-gray-700 line-height-extra-loose text-center mb-12 text-fade text-float interactive" id="title6" title="点击加快悬浮">
+                最后一页｜未来
+            </h2>
+            <p class="text-lg line-height-loose mb-8 text-center text-fade">
+                新的一年， 我还是想 和你一起
+            </p>
+            <!-- 灵魂句子：强化星星飘落触发+震动反馈+明确提示 -->
+            <p class="font-handwrite text-2xl text-crab line-height-extra-loose text-center text-fade text-float interactive" id="coreSentence" title="点击触发星星飘落+变色+震动">
+                不着急
+            </p>
+            <!-- 悄悄话：强化点击反馈 -->
+            <p class="mt-8 text-crab/80 text-sm text-center text-fade text-float interactive" id="whisper" title="点击变色+复制文字">
+                你的热烈（ENFP），我的细腻（INFP）<br>
+                像小王子与玫瑰，像童话与星光<br>
+                我们的故事，会一直写下去
+            </p>
+            <!-- 底部昵称：新增点击闪烁效果 -->
+            <p class="mt-16 text-crab text-xs text-center text-fade interactive" id="nickname" title="点击闪烁变色">
+                螃蝎星云 · 童话永不打烊
+            </p>
+        </div>
+    </div>
+
+    <script>
+        let currentPage = 0;
+        const totalPages = 6;
+        const pages = document.querySelectorAll('.page');
+        const container = document.getElementById('container');
+        const imgMask = document.getElementById('imgMask');
+        const previewImg = document.getElementById('previewImg');
+        const closeMask = document.getElementById('closeMask');
+
+        // ========== 音频相关变量 ==========
+        const bgmAudio = document.getElementById('bgmAudio');
+        const bgmControl = document.getElementById('bgmControl');
+        const bgmIcon = document.getElementById('bgmIcon');
+        const soundControl = document.getElementById('soundControl');
+        const soundIcon = document.getElementById('soundIcon');
+        let isBgmPlaying = false; // 背景音乐是否播放
+        let isSoundOn = true; // 互动音效是否开启
+
+        // 各类互动音效
+        const unlockSound = document.getElementById('unlockSound');
+        const starSound = document.getElementById('starSound');
+        const heartSound = document.getElementById('heartSound');
+        const pageTurnSound = document.getElementById('pageTurnSound');
+        const bubbleSound = document.getElementById('bubbleSound');
+        const copySound = document.getElementById('copySound');
+
+        // ========== 音频控制逻辑 ==========
+        // 背景音乐播放/暂停切换
+        bgmControl.addEventListener('click', () => {
+            if (isBgmPlaying) {
+                bgmAudio.pause();
+                bgmIcon.classList.remove('fa-pause');
+                bgmIcon.classList.add('fa-music');
+            } else {
+                bgmAudio.play();
+                bgmIcon.classList.remove('fa-music');
+                bgmIcon.classList.add('fa-pause');
+            }
+            isBgmPlaying = !isBgmPlaying;
+        });
+
+        // 互动音效开启/关闭切换
+        soundControl.addEventListener('click', () => {
+            if (isSoundOn) {
+                soundIcon.classList.remove('fa-volume-up');
+                soundIcon.classList.add('fa-volume-off');
+            } else {
+                soundIcon.classList.remove('fa-volume-off');
+                soundIcon.classList.add('fa-volume-up');
+            }
+            isSoundOn = !isSoundOn;
+        });
+
+        // 播放互动音效的通用函数
+        function playSound(audioElement) {
+            if (isSoundOn) {
+                audioElement.currentTime = 0; // 重置播放位置，支持连续触发
+                audioElement.play();
+            }
+        }
+
+        // ========== 翻页逻辑（保留+强化点击反馈+新增翻页音效） ==========
+        // 前进翻页
+        document.getElementById('toPage1').addEventListener('click', () => {
+            playSound(pageTurnSound);
+            switchPage(1);
+        });
+        document.getElementById('toPage2').addEventListener('click', () => {
+            playSound(pageTurnSound);
+            switchPage(2);
+        });
+        document.getElementById('toPage3').addEventListener('click', () => {
+            playSound(pageTurnSound);
+            switchPage(3);
+        });
+        document.getElementById('toPage4').addEventListener('click', () => {
+            playSound(pageTurnSound);
+            switchPage(4);
+        });
+        document.getElementById('toPage5').addEventListener('click', () => {
+            playSound(pageTurnSound);
+            switchPage(5);
+        });
+        document.getElementById('toPage6').addEventListener('click', () => {
+            playSound(pageTurnSound);
+            switchPage(6);
+        });
+
+        // 返回翻页
+        document.getElementById('backToPage0').addEventListener('click', () => {
+            playSound(pageTurnSound);
+            switchPage(0);
+        });
+        document.getElementById('backToPage1').addEventListener('click', () => {
+            playSound(pageTurnSound);
+            switchPage(1);
+        });
+        document.getElementById('backToPage2').addEventListener('click', () => {
+            playSound(pageTurnSound);
+            switchPage(2);
+        });
+        document.getElementById('backToPage3').addEventListener('click', () => {
+            playSound(pageTurnSound);
+            switchPage(3);
+        });
+        document.getElementById('backToPage4').addEventListener('click', () => {
+            playSound(pageTurnSound);
+            switchPage(4);
+        });
+        document.getElementById('backToPage5').addEventListener('click', () => {
+            playSound(pageTurnSound);
+            switchPage(5);
+        });
+
+        // 滑动翻页
+        let touchStartX = 0;
+        document.addEventListener('touchstart', (e) => {
+            touchStartX = e.touches[0].clientX;
+        });
+        document.addEventListener('touchend', (e) => {
+            const touchEndX = e.changedTouches[0].clientX;
+            const diffX = touchStartX - touchEndX;
+            if (diffX < -50 && currentPage > 0) {
+                playSound(pageTurnSound);
+                switchPage(currentPage - 1);
+            }
+            if (diffX > 50 && currentPage < totalPages) {
+                playSound(pageTurnSound);
+                switchPage(currentPage + 1);
+            }
+        });
+
+        function switchPage(targetPage) {
+            pages[currentPage].classList.add('hidden');
+            pages[currentPage].classList.remove('active');
+            pages[targetPage].classList.remove('hidden');
+            pages[targetPage].classList.add('active');
+            currentPage = targetPage;
+        }
+
+        // ========== 强化原有互动：点击反馈更明显 + 新增音效 ==========
+        // 1. 星星元素互动（强化变色+放大反馈）
+        const starElements = ['star1','star2','star3','star4','star5','star6'];
+        starElements.forEach(id => {
+            const elem = document.getElementById(id);
+            if (elem) {
+                elem.addEventListener('click', () => {
+                    // 切换颜色（对比更强烈）
+                    if (elem.classList.contains('text-crab')) {
+                        elem.classList.remove('text-crab');
+                        elem.classList.add('text-fairy-yellow', 'text-crab-dark/80');
+                    } else if (elem.classList.contains('text-fairy-yellow')) {
+                        elem.classList.remove('text-fairy-yellow', 'text-crab-dark/80');
+                        elem.classList.add('text-crab');
+                    }
+                    // 更明显的放大效果
+                    elem.style.transform = 'scale(1.3) rotate(0deg)';
+                    setTimeout(() => {
+                        elem.style.transform = 'scale(1) rotate(0deg)';
+                    }, 300);
+                });
+                // 新增悬停发光（PC端）
+                elem.addEventListener('mouseover', () => {
+                    elem.style.textShadow = '0 0 10px rgba(255,215,0,0.8)';
+                });
+                elem.addEventListener('mouseout', () => {
+                    elem.style.textShadow = 'none';
+                });
+            }
+        });
+
+        // 2. 玫瑰/爱心元素互动（强化变色+放大 + 新增爱心音效）
+        const roseElements = ['rose1','rose2','rose3','heart1','heart2'];
+        roseElements.forEach(id => {
+            const elem = document.getElementById(id);
+            if (elem) {
+                elem.addEventListener('click', () => {
+                    playSound(heartSound); // 播放爱心音效
+                    // 切换颜色（对比更强烈）
+                    if (elem.classList.contains('text-fairy-pink')) {
+                        elem.classList.remove('text-fairy-pink');
+                        elem.classList.add('text-fairy-pink-dark', 'text-crab/80');
+                    } else if (elem.classList.contains('text-fairy-pink-dark')) {
+                        elem.classList.remove('text-fairy-pink-dark', 'text-crab/80');
+                        elem.classList.add('text-fairy-pink');
+                    }
+                    // 更明显的放大效果
+                    elem.style.transform = 'scale(1.3) translateY(-3px)';
+                    setTimeout(() => {
+                        elem.style.transform = 'scale(1) translateY(-3px)';
+                    }, 300);
+                });
+                // 新增悬停发光
+                elem.addEventListener('mouseover', () => {
+                    elem.style.textShadow = '0 0 10px rgba(248,187,208,0.8)';
+                });
+                elem.addEventListener('mouseout', () => {
+                    elem.style.textShadow = 'none';
+                });
+            }
+        });
+
+        // 3. 音乐/狐狸元素互动（强化变色+放大）
+        const musicFoxElements = ['music1','music2','fox1'];
+        musicFoxElements.forEach(id => {
+            const elem = document.getElementById(id);
+            if (elem) {
+                elem.addEventListener('click', () => {
+                    // 切换颜色（对比更强烈）
+                    if (elem.classList.contains('text-crab')) {
+                        elem.classList.remove('text-crab');
+                        elem.classList.add('text-crab-dark', 'text-fairy-yellow/80');
+                    } else if (elem.classList.contains('text-crab-dark')) {
+                        elem.classList.remove('text-crab-dark', 'text-fairy-yellow/80');
+                        elem.classList.add('text-crab');
+                    }
+                    // 更明显的放大效果
+                    elem.style.transform = 'scale(1.3) translateY(-3px)';
+                    setTimeout(() => {
+                        elem.style.transform = 'scale(1) translateY(-3px)';
+                    }, 300);
+                });
+                // 新增悬停发光
+                elem.addEventListener('mouseover', () => {
+                    elem.style.textShadow = '0 0 10px rgba(24,144,255,0.8)';
+                });
+                elem.addEventListener('mouseout', () => {
+                    elem.style.textShadow = 'none';
+                });
+            }
+        });
+
+        // 4. 太阳元素互动（强化变亮+放大）
+        const sunElem = document.getElementById('sun1');
+        if (sunElem) {
+            sunElem.addEventListener('click', () => {
+                sunElem.classList.toggle('text-crab-dark');
+                sunElem.style.transform = 'scale(1.4) translateY(-3px)';
+                sunElem.style.textShadow = '0 0 15px rgba(24,144,255,0.9)';
+                setTimeout(() => {
+                    sunElem.style.transform = 'scale(1) translateY(-3px)';
+                    if (!sunElem.classList.contains('text-crab-dark')) {
+                        sunElem.style.textShadow = 'none';
+                    }
+                }, 300);
+            });
+        }
+
+        // 5. 聊天气泡互动（修复看不清+强化高亮 + 新增气泡音效）
+        const bubbleElements = ['bubble1','bubble2','bubble3'];
+        bubbleElements.forEach(id => {
+            const elem = document.getElementById(id);
+            if (elem) {
+                elem.addEventListener('click', () => {
+                    playSound(bubbleSound); // 播放气泡点击音效
+                    elem.classList.toggle('bubble-highlight');
+                    elem.style.transform = 'scale(1.05)';
+                    setTimeout(() => {
+                        if (!elem.classList.contains('bubble-highlight')) {
+                            elem.style.transform = 'scale(1)';
+                        }
+                    }, 300);
+                });
+            }
+        });
+
+        // 6. 照片容器互动（单击轻微放大+双击预览）
+        const imgContainers = ['imgContainer1','imgContainer2','imgContainer3'];
+        imgContainers.forEach(id => {
+            const elem = document.getElementById(id);
+            if (elem) {
+                // 单击轻微放大
+                elem.addEventListener('click', () => {
+                    elem.style.transform = 'scale(1.03)';
+                    setTimeout(() => {
+                        elem.style.transform = 'scale(1)';
+                    }, 500);
+                });
+                // 双击放大预览（新增互动）
+                elem.addEventListener('dblclick', (e) => {
+                    e.preventDefault();
+                    const img = elem.querySelector('img');
+                    previewImg.src = img.dataset.src;
+                    imgMask.style.display = 'flex';
+                });
+            }
+        });
+
+        // 关闭照片预览
+        closeMask.addEventListener('click', () => {
+            imgMask.style.display = 'none';
+            previewImg.src = '';
+        });
+        imgMask.addEventListener('click', (e) => {
+            if (e.target === imgMask) {
+                imgMask.style.display = 'none';
+                previewImg.src = '';
+            }
+        });
+
+        // 7. 文字元素互动（强化变色+新增震动反馈 + 新增复制文字+音效）
+        const textElements = ['blessing','coreSentence','whisper','nickname'];
+        textElements.forEach(id => {
+            const elem = document.getElementById(id);
+            if (elem) {
+                elem.addEventListener('click', () => {
+                    // 复制文字（仅祝福和悄悄话）
+                    if (id === 'blessing' || id === 'whisper') {
+                        playSound(copySound); // 播放复制音效
+                        const text = elem.innerText.replace(/\n/g, ' ');
+                        navigator.clipboard.writeText(text).then(() => {
+                            // 弹出复制成功提示
+                            const tip = document.createElement('div');
+                            tip.classList.add('absolute', 'bg-crab-soft/80', 'text-crab-dark', 'px-2', 'py-1', 'rounded-md', 'text-xs', 'font-handwrite');
+                            tip.innerText = '复制成功～';
+                            tip.style.left = '50%';
+                            tip.style.top = '50%';
+                            tip.style.transform = 'translate(-50%, -50%)';
+                            tip.style.zIndex = '50';
+                            container.appendChild(tip);
+                            setTimeout(() => {
+                                tip.remove();
+                            }, 2000);
+                        });
+                    }
+
+                    // 变色逻辑
+                    if (elem.classList.contains('text-crab')) {
+                        elem.classList.remove('text-crab');
+                        elem.classList.add('text-fairy-pink-dark');
+                    } else if (elem.classList.contains('text-fairy-pink-dark')) {
+                        elem.classList.remove('text-fairy-pink-dark');
+                        elem.classList.add('text-crab');
+                    } else if (elem.classList.contains('text-crab/80')) {
+                        elem.classList.remove('text-crab/80');
+                        elem.classList.add('text-fairy-pink-dark/80');
+                    } else if (elem.classList.contains('text-fairy-pink-dark/80')) {
+                        elem.classList.remove('text-fairy-pink-dark/80');
+                        elem.classList.add('text-crab/80');
+                    }
+                    // 新增震动反馈（强化点击触发感）
+                    elem.style.animation = 'textFloat 1s ease-in-out infinite, shake 0.3s ease forwards';
+                    setTimeout(() => {
+                        elem.style.animation = 'textFloat 3s ease-in-out infinite';
+                    }, 300);
+
+                    // 昵称新增闪烁效果
+                    if (id === 'nickname') {
+                        elem.style.opacity = '0';
+                        setTimeout(() => {
+                            elem.style.opacity = '1';
+                        }, 100);
+                        setTimeout(() => {
+                            elem.style.opacity = '0';
+                        }, 200);
+                        setTimeout(() => {
+                            elem.style.opacity = '1';
+                        }, 300);
+                    }
+                });
+            }
+        });
+
+        // 新增震动动画
+        const style = document.createElement('style');
+        style.textContent = `
+            @keyframes shake {
+                0% { transform: translateX(0); }
+                25% { transform: translateX(-2px); }
+                50% { transform: translateX(2px); }
+                75% { transform: translateX(-2px); }
+                100% { transform: translateX(0); }
+            }
+        `;
+        document.head.appendChild(style);
+
+        // 8. 标题互动（强化悬浮+新增双击出爱心 + 新增爱心音效）
+        const titleElements = ['title0','title1','title2','title3','title4','title5','title6'];
+        titleElements.forEach(id => {
+            const elem = document.getElementById(id);
+            if (elem) {
+                // 单击加快悬浮
+                elem.addEventListener('click', () => {
+                    elem.style.animation = 'textFloat 1.5s ease-in-out infinite';
+                    setTimeout(() => {
+                        elem.style.animation = 'textFloat 3s ease-in-out infinite';
+                    }, 1500);
+                });
+
+                // 封面标题双击出爱心（新增互动）
+                if (id === 'title0') {
+                    elem.addEventListener('dblclick', (e) => {
+                        e.preventDefault();
+                        playSound(heartSound); // 播放爱心音效
+                        const heart = document.createElement('div');
+                        heart.innerHTML = '<i class="fa fa-heart"></i>';
+                        heart.classList.add('text-fairy-pink-dark', 'absolute', 'interactive');
+                        heart.style.left = `${e.clientX - container.offsetLeft}px`;
+                        heart.style.top = `${e.clientY - container.offsetTop}px`;
+                        heart.style.fontSize = '1rem';
+                        heart.style.animation = 'textFloat 2s ease-in-out infinite, fadeOut 2s ease forwards';
+                        container.appendChild(heart);
+                        setTimeout(() => {
+                            heart.remove();
+                        }, 2000);
+                    });
+                }
+            }
+        });
+
+        // 新增爱心淡出动画
+        style.textContent += `
+            @keyframes fadeOut {
+                from { opacity: 1; transform: translateY(0) scale(1); }
+                to { opacity: 0; transform: translateY(-20px) scale(0.8); }
+            }
+        `;
+
+        // 9. 解锁礼物互动（强化反馈+新增鲜花脉冲 + 新增解锁音效）
+        const unlockBtn = document.getElementById('unlockGiftBtn');
+        const giftContainer = document.getElementById('giftContainer');
+        const giftTip = document.getElementById('giftTip');
+        const toPage6Btn = document.getElementById('toPage6');
+        if (unlockBtn && giftContainer && giftTip && toPage6Btn) {
+            unlockBtn.addEventListener('click', () => {
+                playSound(unlockSound); // 播放解锁礼物音效
+                giftContainer.classList.remove('hide-gift');
+                giftContainer.classList.add('gift-animate', 'gift-pulse');
+                giftTip.innerText = '解锁成功！这份温柔，专属于你～';
+                giftTip.style.transform = 'scale(1.1)';
+                setTimeout(() => {
+                    giftTip.style.transform = 'scale(1)';
+                }, 300);
+                toPage6Btn.classList.remove('hidden');
+                unlockBtn.style.pointerEvents = 'none';
+                unlockBtn.style.opacity = '0.7';
+                unlockBtn.style.textDecoration = 'line-through';
+
+                // 鲜花点击脉冲效果
+                giftContainer.addEventListener('click', () => {
+                    giftContainer.style.transform = 'scale(1.05)';
+                    setTimeout(() => {
+                        giftContainer.style.transform = 'scale(1)';
+                    }, 300);
+                });
+            });
+        }
+
+        // 10. 翻页按钮互动（强化缩放反馈）
+        const pageBtnElements = ['toPage1','toPage2','toPage3','toPage4','toPage5','toPage6','backToPage0','backToPage1','backToPage2','backToPage3','backToPage4','backToPage5'];
+        pageBtnElements.forEach(id => {
+            const elem = document.getElementById(id);
+            if (elem) {
+                elem.addEventListener('click', () => {
+                    elem.style.transform = 'scale(0.9)';
+                    setTimeout(() => {
+                        elem.style.transform = 'scale(1)';
+                    }, 200);
+                });
+            }
+        });
+
+        // ========== 强化星星飘落触发：更明显反馈+更多星星 + 新增星星音效 ==========
+        function createStarFall() {
+            const star = document.createElement('div');
+            const starIcon = document.createElement('i');
+            starIcon.classList.add('fa', 'fa-star');
+            star.appendChild(starIcon);
+            star.classList.add('star-fall');
+
+            // 更大的星星尺寸，更清晰
+            const size = Math.random() * 10 + 10;
+            star.style.fontSize = `${size}px`;
+
+            const containerWidth = container.offsetWidth;
+            const left = Math.random() * containerWidth;
+            star.style.left = `${left}px`;
+
+            // 稍快的飘落速度，触发感更明显
+            const duration = Math.random() * 2 + 2;
+            star.style.animationDuration = `${duration}s`;
+
+            container.appendChild(star);
+
+            setTimeout(() => {
+                star.remove();
+            }, duration * 1000);
+        }
+
+        // 强化“不着急”点击触发：更多星星+震动反馈 + 新增星星音效
+        const coreSentence = document.getElementById('coreSentence');
+        if (coreSentence) {
+            coreSentence.addEventListener('click', () => {
+                playSound(starSound); // 播放星星飘落音效
+                // 更多星星（15颗），触发感更强烈
+                for (let i = 0; i < 15; i++) {
+                    setTimeout(() => {
+                        createStarFall();
+                    }, i * 80);
+                }
+            });
+        }
+
+        // ========== 新增：键盘左右键翻页（PC端互动优化） ==========
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'ArrowLeft' && currentPage > 0) {
+                playSound(pageTurnSound);
+                switchPage(currentPage - 1);
+            }
+            if (e.key === 'ArrowRight' && currentPage < totalPages) {
+                playSound(pageTurnSound);
+                switchPage(currentPage + 1);
+            }
+            if (e.key === 'Escape') {
+                imgMask.style.display = 'none';
+                previewImg.src = '';
+            }
+        });
+    </script>
+</body>
+</html>
